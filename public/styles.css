@@ -32,14 +32,37 @@ body {
 
 main {
   max-width: 36rem;
-  margin: 10vh auto 4rem;
+  margin: 8vh auto 4rem;
   padding: 0 1.25rem;
 }
 
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0 0 1.1rem;
+}
+
+.brand img {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  display: block;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 h1 {
-  margin: 0 0 0.35rem;
-  font-size: 1.35rem;
+  margin: 0;
+  font-size: 1.7rem;
   font-weight: 650;
+  letter-spacing: -0.03em;
 }
 
 .note, footer, .seed {
@@ -104,5 +127,19 @@ code {
 footer { margin-top: 2.5rem; }
 
 footer a { color: inherit; }
+
+.api {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.api code {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.25rem 0.45rem;
+}
 
 #status[hidden], #card[hidden] { display: none; }

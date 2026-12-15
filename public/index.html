@@ -3,14 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>俄勒冈地址</title>
-  <meta name="description" content="生成一条俄勒冈测试地址，含美国人名、街道和 ZIP。">
+  <title>addr · 俄勒冈地址</title>
+  <meta name="description" content="生成一条可复制的俄勒冈测试地址。姓名、街道和 ZIP 一次拿走，Agent 也可以直接 curl。">
+  <link rel="icon" href="/logo.jpg">
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <main>
-    <h1>俄勒冈地址</h1>
-    <p class="note">测试数据。门牌是随机数，不保证可以投递，也不用来计算税额。</p>
+    <header class="brand">
+      <img src="/logo.jpg" alt="" width="72" height="72">
+      <div>
+        <p class="eyebrow">Oregon</p>
+        <h1>addr</h1>
+      </div>
+    </header>
+    <p class="note">一条能复制的俄勒冈测试地址。门牌是随机数，不保证可以投递，也不用来计算税额。</p>
     <section id="card" hidden>
       <div class="row">
         <span class="k">姓名</span>
@@ -36,7 +43,10 @@
     <p id="status">正在生成…</p>
     <footer>
       <p>街道名来自美国人口普查局 TIGER/Line。城市和 ZIP 来自 <a href="https://www.geonames.org/">GeoNames</a>（CC BY 4.0）。</p>
-      <p>Agent 接口：<code>curl https://addr.option.red/api/address</code></p>
+      <p class="api">
+        <code>curl https://addr.option.red/api/address</code>
+        <button type="button" id="copy-curl" class="ghost">复制</button>
+      </p>
     </footer>
   </main>
   <script src="/app.js"></script>

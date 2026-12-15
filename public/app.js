@@ -60,6 +60,9 @@ async function copy(text, button) {
   }, 1200);
 }
 
+document.querySelector("#copy-curl").addEventListener("click", (event) => {
+  copy("curl https://addr.option.red/api/address\n", event.currentTarget);
+});
 document.querySelector("#refresh").addEventListener("click", load);
 document.querySelector("#copy-all").addEventListener("click", (event) => {
   if (current) copy(plain(current), event.currentTarget);

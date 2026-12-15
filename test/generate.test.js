@@ -27,6 +27,11 @@ test("city filter stays inside that city", () => {
   }
 });
 
+test("state is taken from the caller and defaults to OR", () => {
+  assert.equal(generate(places, names, { seed: "demo", city: "" }).state, "OR");
+  assert.equal(generate(places, names, { seed: "demo", city: "", state: "ca" }).state, "CA");
+});
+
 test("unknown city fails", () => {
   assert.throws(
     () => generate(places, names, { seed: "x", city: "Atlantis" }),

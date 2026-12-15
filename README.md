@@ -7,9 +7,9 @@
 <h1 align="center">addr</h1>
 
 <p align="center">
-  <b>一条能复制的俄勒冈测试地址，也给 Agent 一条 curl</b>
+  <b>一条能复制的美国测试地址，也给 Agent 一条 curl</b>
   <br />
-  打开网页拿走姓名、街道和 ZIP。Agent 不看页面，直接要纯文本。
+  默认俄勒冈。打开网页拿走姓名、街道和 ZIP。Agent 不看页面，直接要纯文本。
 </p>
 
 <p align="center">
@@ -38,11 +38,11 @@
 
 ## addr 是什么
 
-addr 生成一条俄勒冈地址，给人和 Agent 用同一种结果。
+addr 生成一条美国地址，给人和 Agent 用同一种结果。默认州是俄勒冈，页面上可以换成另外 49 个州或华盛顿特区。
 
-网页上是三行：姓名、地址、ZIP。每行一个复制按钮，也可以一次复制全部。Agent 不需要打开页面，一条 `curl` 拿到纯文本。带上同一个 `seed`，两边得到的是同一条。
+网页上是州、姓名、地址、ZIP。每行一个复制按钮，也可以一次复制全部。Agent 不需要打开页面，一条 `curl` 拿到纯文本。不传 `state` 就是俄勒冈。带上同一个 `seed`，两边得到的是同一条。
 
-首期只做俄勒冈。城市和 ZIP 来自 GeoNames，街道名来自美国人口普查局 TIGER/Line。门牌是当场随机的，不从地址库里抄某一户。
+城市和 ZIP 来自 GeoNames，街道名来自美国人口普查局 TIGER/Line。门牌是当场随机的，不从地址库里抄某一户。每个 ZIP 最多保留 48 个街道名。
 
 ### 为什么是这样
 
@@ -57,10 +57,10 @@ addr 生成一条俄勒冈地址，给人和 Agent 用同一种结果。
 | | |
 |---|---|
 | **网页** | 姓名、地址、ZIP 分行复制；复制全部；换一条；种子显示在下面，同一条可以再要一次 |
-| **纯文本接口** | `GET /api/address`，不登录。可选 `city`、`seed`。`state` 只能是 `OR` |
+| **纯文本接口** | `GET /api/address`，不登录。`state` 默认 `OR`，也可写 `CA` 这类两位代码。可选 `city`、`seed` |
 | **JSON** | 请求头 `Accept: application/json`，或 `?format=json`。字段：`name` `street` `city` `state` `zip` `country` `seed` |
-| **发现文档** | [`/llms.txt`](https://addr.option.red/llms.txt) 和 [`/api`](https://addr.option.red/api) 用纯文本说明用法 |
-| **范围** | 439 个俄勒冈 ZIP，约 7.6 万条街道名。没有街道的 ZIP（例如只做邮局信箱的）不会出现 |
+| **发现文档** | [`/llms.txt`](https://addr.option.red/llms.txt)、[`/api`](https://addr.option.red/api) 和 [`/data/index.json`](https://addr.option.red/data/index.json) |
+| **范围** | 50 个州和华盛顿特区，约 3.5 万个 ZIP。每个 ZIP 最多 48 条街道名。没有街道的 ZIP 不会出现 |
 
 ## 给 Agent 用
 
@@ -68,7 +68,7 @@ addr 生成一条俄勒冈地址，给人和 Agent 用同一种结果。
 
 ```bash
 curl https://addr.option.red/api/address
-curl "https://addr.option.red/api/address?city=Portland&seed=demo"
+curl "https://addr.option.red/api/address?state=CA&city=San%20Jose&seed=demo"
 curl -H "Accept: application/json" https://addr.option.red/api/address
 ```
 
@@ -86,7 +86,7 @@ United States
 | 情况 | 状态 | 正文 |
 |---|---|---|
 | 正常 | 200 | 四行地址 |
-| 不是俄勒冈 | 400 | `only OR is available` |
+| 没有这个州 | 400 | `unknown state` |
 | 没有这个城市 | 404 | `unknown city` |
 | 不是 GET | 405 | `method not allowed` |
 
@@ -102,10 +102,10 @@ United States
 重新生成 `public/data/or.json`：
 
 ```bash
-python3 scripts/build_or.py \
+python3 scripts/build_states.py \
   --geonames /path/to/US.zip \
-  --tiger /path/to/TIGER/EDGES \
-  --out public/data/or.json
+  --counties /path/to/national_county2020.txt \
+  --out public/data
 ```
 
 脚本只保留路名和五位 ZIP，不读门牌区间。
@@ -140,8 +140,8 @@ npx wrangler dev
 **这是真实可收信的地址吗？**
 不是。街道和 ZIP 是公开数据里真实存在的搭配，门牌是随机数。拿去填表做格式测试可以，不要当成能收件或能免税的地址。
 
-**为什么只有俄勒冈？**
-俄勒冈没有州销售税，第一期先把一个州的 ZIP 和街道做全。其他州会直接拒绝，不会随便编一个。
+**为什么默认是俄勒冈？**
+俄勒冈没有州销售税，打开页面和什么参数都不传的接口都先给俄勒冈。其他州要在页面上选，或者给接口加上 `state=CA` 这样的参数。
 
 **页面上的「地址」和接口正文为什么不完全一样？**
 页面把街道、城市、州放在同一行，方便整段复制。接口是四行纯文本，给 Agent 按行读。复制全部和接口正文是同一份。

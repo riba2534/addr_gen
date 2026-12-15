@@ -50,11 +50,12 @@ export function generate(places, nameLists, options) {
   const city = pick(rng, cities);
   const streetName = pick(rng, place.streets);
   const house = 100 + Math.floor(rng() * 9900);
+  const state = String(options.state || "OR").toUpperCase();
   const address = {
     name: `${pick(rng, nameLists.first)} ${pick(rng, nameLists.last)}`,
     street: `${house} ${streetName}`,
     city,
-    state: "OR",
+    state,
     zip: place.zip,
     country: "United States",
     seed: String(seed),

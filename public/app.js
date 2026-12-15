@@ -6,7 +6,23 @@ const fields = {
   zip: document.querySelector("#zip"),
 };
 const seedNode = document.querySelector("#seed");
+const stateSelect = document.querySelector("#state");
+const eyebrow = document.querySelector("#eyebrow");
+const curlNode = document.querySelector(".api code");
 let current = null;
+
+function currentState() {
+  return stateSelect.value || "OR";
+}
+
+function updateChrome() {
+  const option = stateSelect.selectedOptions[0];
+  eyebrow.textContent = option ? option.textContent.replace(/ [A-Z]{2}$/, "") : "Oregon";
+  const state = currentState();
+  curlNode.textContent = state === "OR"
+    ? "curl https://addr.option.red/api/address"
+    : `curl "https://addr.option.red/api/address?state=${state}"`;
+}
 
 function addressLine(address) {
   return `${address.street}, ${address.city}, ${address.state}`;
@@ -31,7 +47,7 @@ async function load() {
   status.textContent = "正在生成…";
   card.hidden = true;
   try {
-    const response = await fetch("/api/address", {
+    const response = await fetch(`/api/address?state=${encodeURIComponent(currentState())}`, {
       headers: { Accept: "application/json" },
     });
     if (!response.ok) throw new Error(String(response.status));
@@ -61,7 +77,11 @@ async function copy(text, button) {
 }
 
 document.querySelector("#copy-curl").addEventListener("click", (event) => {
-  copy("curl https://addr.option.red/api/address\n", event.currentTarget);
+  copy(`${curlNode.textContent}\n`, event.currentTarget);
+});
+stateSelect.addEventListener("change", () => {
+  updateChrome();
+  load();
 });
 document.querySelector("#refresh").addEventListener("click", load);
 document.querySelector("#copy-all").addEventListener("click", (event) => {
@@ -74,4 +94,25 @@ for (const button of document.querySelectorAll("[data-copy]")) {
   });
 }
 
-load();
+async function init() {
+  try {
+    const rows = await (await fetch("/data/index.json")).json();
+    for (const row of rows) {
+      const option = document.createElement("option");
+      option.value = row.code;
+      option.textContent = `${row.name} ${row.code}`;
+      option.selected = row.code === "OR";
+      stateSelect.append(option);
+    }
+  } catch {
+    const option = document.createElement("option");
+    option.value = "OR";
+    option.textContent = "Oregon OR";
+    option.selected = true;
+    stateSelect.append(option);
+  }
+  updateChrome();
+  load();
+}
+
+init();

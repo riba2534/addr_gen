@@ -1,0 +1,13 @@
+name = "addr-gen"
+main = "src/worker.js"
+compatibility_date = "2025-12-01"
+workers_dev = true
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api", "/api/*"]
+
+[[routes]]
+pattern = "addr.option.red"
+custom_domain = true

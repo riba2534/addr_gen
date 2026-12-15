@@ -1,0 +1,108 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f7f6f3;
+  --ink: #1c1917;
+  --muted: #78716c;
+  --card: #ffffff;
+  --line: #e7e5e4;
+  --btn: #1c1917;
+  --btn-ink: #ffffff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161513;
+    --ink: #f5f5f4;
+    --muted: #a8a29e;
+    --card: #231f1c;
+    --line: #3f3a36;
+    --btn: #f5f5f4;
+    --btn-ink: #1c1917;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 ui-sans-serif, system-ui, sans-serif;
+}
+
+main {
+  max-width: 36rem;
+  margin: 10vh auto 4rem;
+  padding: 0 1.25rem;
+}
+
+h1 {
+  margin: 0 0 0.35rem;
+  font-size: 1.35rem;
+  font-weight: 650;
+}
+
+.note, footer, .seed {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.note { margin: 0 0 1.25rem; }
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.8rem 0.85rem;
+  margin: 0 0 0.55rem;
+}
+
+.k {
+  width: 3.2rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.v {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+button {
+  font: inherit;
+  border: 0;
+  border-radius: 8px;
+  background: var(--btn);
+  color: var(--btn-ink);
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
+}
+
+button.ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.seed { margin: 0.8rem 0 0; }
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+}
+
+footer { margin-top: 2.5rem; }
+
+footer a { color: inherit; }
+
+#status[hidden], #card[hidden] { display: none; }

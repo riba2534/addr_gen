@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>俄勒冈地址</title>
+  <meta name="description" content="生成一条俄勒冈测试地址，含美国人名、街道和 ZIP。">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <h1>俄勒冈地址</h1>
+    <p class="note">测试数据。门牌是随机数，不保证可以投递，也不用来计算税额。</p>
+    <section id="card" hidden>
+      <div class="row">
+        <span class="k">姓名</span>
+        <span class="v" id="name"></span>
+        <button type="button" data-copy="name">复制</button>
+      </div>
+      <div class="row">
+        <span class="k">地址</span>
+        <span class="v" id="street"></span>
+        <button type="button" data-copy="street">复制</button>
+      </div>
+      <div class="row">
+        <span class="k">ZIP</span>
+        <span class="v" id="zip"></span>
+        <button type="button" data-copy="zip">复制</button>
+      </div>
+      <div class="actions">
+        <button type="button" id="refresh">换一条</button>
+        <button type="button" id="copy-all" class="ghost">复制全部</button>
+      </div>
+      <p class="seed">种子 <code id="seed"></code></p>
+    </section>
+    <p id="status">正在生成…</p>
+    <footer>
+      <p>街道名来自美国人口普查局 TIGER/Line。城市和 ZIP 来自 <a href="https://www.geonames.org/">GeoNames</a>（CC BY 4.0）。</p>
+      <p>Agent 接口：<code>curl https://addr.option.red/api/address</code></p>
+    </footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

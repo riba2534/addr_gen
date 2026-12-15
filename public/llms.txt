@@ -1,0 +1,20 @@
+# addr.option.red
+
+Oregon test addresses for agents. House numbers are random. Do not treat a result as a deliverable or taxable location.
+
+GET https://addr.option.red/api/address
+
+Response is text/plain:
+
+<name>
+<street number and name>
+<city>, OR <zip>
+United States
+
+Query parameters:
+- state: OR. This is the only supported state.
+- city: optional, case-insensitive, for example Portland.
+- seed: optional. The same seed returns the same address. The response header X-Seed repeats it.
+- format=json: or send Accept: application/json. Fields are name, street, city, state, zip, country, seed.
+
+GET https://addr.option.red/api prints this usage as plain text.
